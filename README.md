@@ -11,6 +11,8 @@ Various programming puzzles, contests, tests, ...
 - [Pi Day Coding Contest](https://ivanr3d.com/projects/pi/)
 - [Hanukkah of Data](https://hanukkah.bluebird.sh/5784/)
 - [Aberdeen Python User Group (APUG) November 2024 event by Dr Lee A. Christie](https://leechristie.com/xmas24)
+- [the cryptopals crypto challenges](https://www.cryptopals.com/)
+  - Set 1
 
 ## IN PROGRESS
 
@@ -21,3 +23,5 @@ Various programming puzzles, contests, tests, ...
 - [aoc.infi.nl](https://aoc.infi.nl) (Dutch language only): 2018, 2025
 - [AP Computer Science A Free-Response Questions](https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions)
   - [2025](https://apcentral.collegeboard.org/media/pdf/ap25-frq-computer-science-a.pdf)
+- [the cryptopals crypto challenges](https://www.cryptopals.com/)
+  - Set 2, 3, 4, 5, 6, 7, 8
