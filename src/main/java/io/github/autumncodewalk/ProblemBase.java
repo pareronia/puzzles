@@ -11,6 +11,7 @@ import java.util.List;
 public abstract class ProblemBase {
 
     protected boolean debug;
+    protected boolean trace = false;
 
     protected ProblemBase(final boolean debug) {
         this.debug = debug;
@@ -40,4 +41,16 @@ public abstract class ProblemBase {
 		}
 		System.out.println(obj);
 	}
+	
+	protected void setTrace(final boolean trace) {
+	    this.trace = true;
+	}
+
+	@SuppressWarnings("PMD.SystemPrintln")
+	public void trace(final Object obj) {
+        if (!trace) {
+            return;
+        }
+        System.out.println(obj);
+    }
 }

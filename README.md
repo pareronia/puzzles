@@ -13,7 +13,7 @@ Various programming puzzles, contests, tests, ...
 - [Aberdeen Python User Group (APUG) November 2024 event by Dr Lee A. Christie](https://leechristie.com/xmas24)
 - [the cryptopals crypto challenges](https://www.cryptopals.com/)
   - Set 1
-- [Autumn Code Walk](https://autumncodewalk.github.io/): 0, 1, 2
+- [Autumn Code Walk](https://autumncodewalk.github.io/): 0, 1, 2, 3
 
 ## IN PROGRESS
 
@@ -27,4 +27,4 @@ Various programming puzzles, contests, tests, ...
   - [2026](https://apcentral.collegeboard.org/media/pdf/ap26-frq-computer-science-a.pdf)
 - [the cryptopals crypto challenges](https://www.cryptopals.com/)
   - Set 2, 3, 4, 5, 6, 7, 8
-- [Autumn Code Walk](https://autumncodewalk.github.io/): 3, 4
+- [Autumn Code Walk](https://autumncodewalk.github.io/): 4
