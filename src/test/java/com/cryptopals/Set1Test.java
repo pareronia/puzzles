@@ -1,24 +1,23 @@
 package com.cryptopals;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
-
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Map;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Test;
 
 class Set1Test {
 
@@ -56,7 +55,7 @@ class Set1Test {
     @Test
     void challenge4() throws IOException {
         final byte[] ans =
-                Files.lines(Paths.get("src/test/resources/com.cryptopals_4.txt"))
+                Files.lines(resource("com.cryptopals_4.txt"))
                         .flatMap(s -> combinations(b16(s)))
                         .max(comparing(Score::score))
                         .get();
@@ -85,8 +84,8 @@ class Set1Test {
     void challenge6() throws IOException {
         assertThat(HammingDistance.between(b("this is a test"), b("wokka wokka!!!"))).isEqualTo(37);
 
-        final byte[] encoded = b64(Paths.get("src/test/resources/com.cryptopals_6.txt"));
-        final Path pathExpected = Paths.get("src/test/resources/com.cryptopals_6_solution.txt");
+        final byte[] encoded = b64(resource("com.cryptopals_6.txt"));
+        final Path pathExpected = resource("com.cryptopals_6_solution.txt");
 
         final byte[] ans = Viginère.decode(encoded);
 
@@ -95,8 +94,8 @@ class Set1Test {
 
     @Test
     void challenge7() throws IOException, GeneralSecurityException {
-        final byte[] encoded = b64(Paths.get("src/test/resources/com.cryptopals_7.txt"));
-        final Path pathExpected = Paths.get("src/test/resources/com.cryptopals_6_solution.txt");
+        final byte[] encoded = b64(resource("com.cryptopals_7.txt"));
+        final Path pathExpected = resource("com.cryptopals_6_solution.txt");
 
         final byte[] ans = AES_ECB.decode(encoded, b("YELLOW SUBMARINE"));
 
@@ -106,7 +105,7 @@ class Set1Test {
     @Test
     void challenge8() throws IOException {
         final byte[] ans =
-                Files.lines(Paths.get("src/test/resources/com.cryptopals_8.txt"))
+                Files.lines(resource("com.cryptopals_8.txt"))
                         .map(this::b64)
                         .filter(this::hasRepeated16ByteSegments)
                         .findFirst()
@@ -151,5 +150,13 @@ class Set1Test {
 
     private byte[] b64(final Path path) throws IOException {
         return Base64.getMimeDecoder().decode(Files.readAllBytes(path));
+    }
+
+    private Path resource(final String filename) {
+        try {
+            return Path.of(this.getClass().getResource(filename).toURI());
+        } catch (final URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
