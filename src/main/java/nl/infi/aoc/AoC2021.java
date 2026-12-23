@@ -8,6 +8,7 @@ import static java.util.stream.Collectors.toMap;
 import static java.util.stream.Collectors.toSet;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -16,8 +17,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
-import org.apache.commons.lang3.tuple.Pair;
 
 /**
  *
@@ -79,12 +78,13 @@ alfabetische volgorde)?
 public class AoC2021 extends AocBase {
 
     private final int missen;
-private final Map<String, List<Pair<Integer, String>>> speelgoeden;
+    private final Map<String, List<Ingredient>> speelgoeden;
 
     private AoC2021(final boolean debug, final String input) {
         super(debug);
+        record Pair(String left, Ingredient right) {}
         final String[] lines = input.split("\\r?\\n");
-        this.missen = Integer.valueOf(lines[0].split(" ")[0]);
+        this.missen = Integer.parseInt(lines[0].split(" ")[0]);
         this.speelgoeden = IntStream.range(1, lines.length)
             .mapToObj(i -> lines[i])
             .flatMap(l -> {
@@ -92,19 +92,19 @@ private final Map<String, List<Pair<Integer, String>>> speelgoeden;
                 return Arrays.stream(splits[1].split(", "))
                         .map(s -> {
                             final String[] ss = s.split(" ");
-                            return Pair.of(splits[0],
-                                    Pair.of(Integer.valueOf(ss[0]), ss[1]));
+                            return new Pair(splits[0],
+                                    new Ingredient(Integer.valueOf(ss[0]), ss[1]));
                         });
             })
-            .collect(groupingBy(Pair::getLeft, mapping(Pair::getRight, toList())));
+            .collect(groupingBy(Pair::left, mapping(Pair::right, toList())));
     }
 
     private int aantalOnderdelen(final String speelgoed) {
-        if (!this.speelgoeden.keySet().contains(speelgoed)) {
+        if (!this.speelgoeden.containsKey(speelgoed)) {
             return 1;
         }
         return this.speelgoeden.get(speelgoed).stream()
-                .mapToInt(p -> p.getLeft() * aantalOnderdelen(p.getRight()))
+                .mapToInt(p -> p.left() * aantalOnderdelen(p.right()))
                 .sum();
     }
 
@@ -118,7 +118,7 @@ private final Map<String, List<Pair<Integer, String>>> speelgoeden;
     private Stream<String> rest(final Map<Integer, String> itos, final int max) {
         return itos.entrySet().stream()
                 .filter(e -> e.getKey() <= max)
-                .sorted((e1, e2) -> Integer.compare(e2.getKey(), e1.getKey()))
+                .sorted(Comparator.comparing(Entry<Integer, String>::getKey).reversed())
                 .map(Entry::getValue);
     }
 
@@ -160,8 +160,8 @@ private final Map<String, List<Pair<Integer, String>>> speelgoeden;
 
     private String solve2(final int ingepakt) {
         final Set<String> onderdelen = this.speelgoeden.values().stream()
-                .flatMap(v -> v.stream())
-                .map(Pair::getRight)
+                .flatMap(List::stream)
+                .map(Ingredient::right)
                 .collect(toSet());
         final Map<Integer, String> itos = this.speelgoeden.keySet().stream()
                 .filter(s -> !onderdelen.contains(s))
@@ -200,26 +200,30 @@ private final Map<String, List<Pair<Integer, String>>> speelgoeden;
     }
 
     private static final String TEST =
-            "46 onderdelen missen\r\n"
-          + "Zoink: 9 Oink, 5 Dink\r\n"
-          + "Floep: 2 Flap, 4 Dink\r\n"
-          + "Flap: 4 Oink, 3 Dink";
+            """
+        46 onderdelen missen\r
+        Zoink: 9 Oink, 5 Dink\r
+        Floep: 2 Flap, 4 Dink\r
+        Flap: 4 Oink, 3 Dink""";
     private static final String INPUT =
-            "1966115 onderdelen missen\r\n"
-          + "Lightsaber: 59 Batterij, 19 Unobtanium\r\n"
-          + "HandheldComputer: 29 Batterij, 5 Printplaat, 5 Plastic\r\n"
-          + "ElectrischeRacebaan: 59 AutoChassis, 43 Printplaat, 47 Plastic, 89 Batterij, 67 Wiel\r\n"
-          + "QuadDrone: 41 Accu, 5 Plastic, 79 Printplaat\r\n"
-          + "PikachuPlushy: 5 Batterij\r\n"
-          + "Trampoline: 17 Schokdemper, 31 IJzer\r\n"
-          + "BatmobileReplica: 97 BatmobileChassis, 29 Schokdemper, 89 Unobtanium, 61 Wiel\r\n"
-          + "DanceDanceRevolutionMat: 31 Schokdemper, 37 Batterij\r\n"
-          + "Printplaat: 41 Hars, 73 Koper, 83 Chip, 41 Led\r\n"
-          + "Accu: 71 Batterij\r\n"
-          + "Schokdemper: 61 IJzer, 59 Staal\r\n"
-          + "Batterij: 43 Staal\r\n"
-          + "BatmobileChassis: 71 AutoChassis, 47 Staal\r\n"
-          + "AutoChassis: 73 IJzer\r\n"
-          + "Wiel: 11 Rubber, 37 IJzer\r\n"
-          + "Unobtanium: 43 IJzer, 97 Kryptonite";
+            """
+        1966115 onderdelen missen\r
+        Lightsaber: 59 Batterij, 19 Unobtanium\r
+        HandheldComputer: 29 Batterij, 5 Printplaat, 5 Plastic\r
+        ElectrischeRacebaan: 59 AutoChassis, 43 Printplaat, 47 Plastic, 89 Batterij, 67 Wiel\r
+        QuadDrone: 41 Accu, 5 Plastic, 79 Printplaat\r
+        PikachuPlushy: 5 Batterij\r
+        Trampoline: 17 Schokdemper, 31 IJzer\r
+        BatmobileReplica: 97 BatmobileChassis, 29 Schokdemper, 89 Unobtanium, 61 Wiel\r
+        DanceDanceRevolutionMat: 31 Schokdemper, 37 Batterij\r
+        Printplaat: 41 Hars, 73 Koper, 83 Chip, 41 Led\r
+        Accu: 71 Batterij\r
+        Schokdemper: 61 IJzer, 59 Staal\r
+        Batterij: 43 Staal\r
+        BatmobileChassis: 71 AutoChassis, 47 Staal\r
+        AutoChassis: 73 IJzer\r
+        Wiel: 11 Rubber, 37 IJzer\r
+        Unobtanium: 43 IJzer, 97 Kryptonite""";
+
+    private record Ingredient(Integer left, String right) {}
 }

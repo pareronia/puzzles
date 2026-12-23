@@ -19,8 +19,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 /**
 <h1><a href="https://aoc.infi.nl/2019">Noordpool gesmolten: <br/>
 Rendieren verkouden</a></h1>
@@ -194,13 +192,16 @@ public class AoC2019 extends AocBase {
 			return bereiktePosities.size() - 1;
 		}
 	}
-	
-	public void visualiseerPart2() {
-		final List<Pair<Positie, Integer>> bereiktePosities2 = berekenPosities2();
-		visualizeer(bereiktePosities2.stream().map(Pair::getLeft).collect(toList()));
+
+	record PositieEnEnergie(Positie left, Integer right) {
 	}
 	
-	private List<Pair<Positie, Integer>> berekenPosities2() {
+	public void visualiseerPart2() {
+		final List<PositieEnEnergie> bereiktePosities2 = berekenPosities2();
+		visualizeer(bereiktePosities2.stream().map(PositieEnEnergie::left).collect(toList()));
+	}
+	
+	private List<PositieEnEnergie> berekenPosities2() {
 		final Set<Positie> mogelijkeSprongen = new HashSet<>();
 		Stream.iterate(0, i -> i + 1).limit(5).forEach(i -> {
 			Stream.iterate(0, j -> j + 1).limit(5 - i)
@@ -208,9 +209,9 @@ public class AoC2019 extends AocBase {
 				.collect(toCollection(() -> mogelijkeSprongen));
 		});
 //		log(mogelijkeSprongen);
-		final List<Pair<Positie, Integer>> bereiktePosities = new ArrayList<>();
+		final List<PositieEnEnergie> bereiktePosities = new ArrayList<>();
 		Positie positie = data.getFlat(0);
-		bereiktePosities.add(Pair.of(positie, 0));
+		bereiktePosities.add(new PositieEnEnergie(positie, 0));
 		while (!positie.equals(data.getLaatsteFlat())) {
 			final Map<Positie, Set<Positie>> landingen = new HashMap<>();
 			for (final Positie deSprong : mogelijkeSprongen) {
@@ -223,12 +224,12 @@ public class AoC2019 extends AocBase {
 			}
 			positie = landingen.keySet().stream()
 					.max(comparing(flat -> flat.x))
-					.orElseThrow(() -> new RuntimeException());
+					.orElseThrow(RuntimeException::new);
 			final Integer energie = landingen.get(positie).stream()
 					.map(sprong -> sprong.x + sprong.y)
 					.min(naturalOrder())
-					.orElseThrow(() -> new RuntimeException());
-			bereiktePosities.add(Pair.of(positie, energie));
+					.orElseThrow(RuntimeException::new);
+			bereiktePosities.add(new PositieEnEnergie(positie, energie));
 		}
 		return bereiktePosities;
 	}
@@ -236,7 +237,7 @@ public class AoC2019 extends AocBase {
 	@Override
 	public Integer solvePart2() {
 		return berekenPosities2().stream()
-				.collect(summingInt(Pair::getRight));
+				.collect(summingInt(PositieEnEnergie::right));
 	}
 
 	public static void main(final String[] args) throws Exception {
@@ -254,27 +255,30 @@ public class AoC2019 extends AocBase {
 	}
 
 	private static final String TEST =
-			"{\r\n" +
-			"\"flats\": [[1,4],[3,8],[4,3],[5,7],[7,4],[10,3]],\r\n" +
-			"\"sprongen\": [[2,0],[0,4],[1,0],[0,0]]\r\n" +
-			"}";
+			"""
+        {\r
+        "flats": [[1,4],[3,8],[4,3],[5,7],[7,4],[10,3]],\r
+        "sprongen": [[2,0],[0,4],[1,0],[0,0]]\r
+        }""";
 	
 	private static final String INPUT1 =
-			"{\"flats\":[[5,2],[6,3],[7,5],[9,6],[11,9],[15,10],[18,6],[22,7],"
-			+ "[23,8],[25,6],[27,9],[31,6],[34,5],[36,7],[37,9],[38,10],"
-			+ "[40,4],[42,7],[46,6],[48,8],[52,2],[54,4],[58,5],[59,7],[61,8]],"
-			+ "\"sprongen\":[[0,1],[0,2],[1,1],[0,0],[3,1],[2,0],[3,1],[0,1],"
-			+ "[1,0],[1,3],[3,0],[2,0],[1,2],[0,2],[0,1],[1,0],[1,3],[3,0],"
-			+ "[1,2],[3,0],[1,2],[3,1],[0,2],[1,1]]}";
+			"""
+        {"flats":[[5,2],[6,3],[7,5],[9,6],[11,9],[15,10],[18,6],[22,7],\
+        [23,8],[25,6],[27,9],[31,6],[34,5],[36,7],[37,9],[38,10],\
+        [40,4],[42,7],[46,6],[48,8],[52,2],[54,4],[58,5],[59,7],[61,8]],\
+        "sprongen":[[0,1],[0,2],[1,1],[0,0],[3,1],[2,0],[3,1],[0,1],\
+        [1,0],[1,3],[3,0],[2,0],[1,2],[0,2],[0,1],[1,0],[1,3],[3,0],\
+        [1,2],[3,0],[1,2],[3,1],[0,2],[1,1]]}""";
 	
 	private static final String INPUT2 =
-			"{\"flats\":[[2,4],[5,6],[6,8],[9,10],[12,4],[13,7],[14,9],[16,5],"
-			+ "[19,7],[21,10],[26,8],[27,9],[30,10],[31,3],[34,4],[35,7],"
-			+ "[36,9],[40,3],[41,4],[42,7],[43,10],[46,5],[48,6],[49,7],"
-			+ "[51,9],[56,3],[58,6],[60,9]],"
-			+ "\"sprongen\":[[2,2],[0,2],[2,2],[2,0],[0,3],[0,0],[1,0],[2,2]"
-			+ ",[1,3],[4,0],[0,1],[2,1],[0,0],[2,1],[0,3],[0,2],[3,0],[0,1]"
-			+ ",[0,3],[0,3],[2,0],[1,1],[0,1],[1,2],[4,0],[1,3],[1,3]]}";
+			"""
+        {"flats":[[2,4],[5,6],[6,8],[9,10],[12,4],[13,7],[14,9],[16,5],\
+        [19,7],[21,10],[26,8],[27,9],[30,10],[31,3],[34,4],[35,7],\
+        [36,9],[40,3],[41,4],[42,7],[43,10],[46,5],[48,6],[49,7],\
+        [51,9],[56,3],[58,6],[60,9]],\
+        "sprongen":[[2,2],[0,2],[2,2],[2,0],[0,3],[0,0],[1,0],[2,2]\
+        ,[1,3],[4,0],[0,1],[2,1],[0,0],[2,1],[0,3],[0,2],[3,0],[0,1]\
+        ,[0,3],[0,3],[2,0],[1,1],[0,1],[1,2],[4,0],[1,3],[1,3]]}""";
 	
 	private static class Data {
 		private final List<Positie> flats;
