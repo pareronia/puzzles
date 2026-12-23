@@ -31,6 +31,14 @@ public final class Solution {
         output(decoded4, "output_4.txt");
         final String layer4 = new String(decoded4, StandardCharsets.US_ASCII);
         print(layer4);
+        final byte[] decoded5 = Layer5Handler.handle(ASCII85.decode(layer4));
+        output(decoded5, "output_5.txt");
+        final String layer5 = new String(decoded5, StandardCharsets.US_ASCII);
+        print(layer5);
+        final byte[] decoded6 = Layer6Handler.handle(ASCII85.decode(layer5));
+        output(decoded6, "output_6.txt");
+        final String layer6 = new String(decoded6, StandardCharsets.US_ASCII);
+        print(layer6);
     }
 
     private void output(final byte[] bytes, final String filename)
