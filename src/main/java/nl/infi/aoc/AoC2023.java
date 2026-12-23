@@ -210,7 +210,7 @@ public class AoC2023 extends AocBase {
         assert createDebug(TEST1).solvePart2() == 3;
         assert createDebug(TEST2).solvePart2() == 4;
 
-        final Path path = Paths.get("src/main/resources/AoC2023.txt");
+        final Path path = Paths.get(AoC2023.class.getResource("AoC2023.txt").toURI());
         final List<String> lines = Files.readAllLines(path);
         lap("Part 1", () -> create(lines).solvePart1());
         lap("Part 2", () -> create(lines).solvePart2());

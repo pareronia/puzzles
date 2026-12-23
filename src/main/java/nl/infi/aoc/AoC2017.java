@@ -156,7 +156,7 @@ public class AoC2017 extends AocBase {
 		assert AoC2017.createDebug(TEST).solvePart1() == 2;
 		assert AoC2017.createDebug(TEST).solvePart2() == 0;
 
-		final Path path = Paths.get("src/main/resources/AoC2017.txt");
+		final Path path = Paths.get(AoC2017.class.getResource("AoC2017.txt").toURI());
 		final List<String> lines = Files.readAllLines(path);
 		assert lines.size() == 1;
 		final String input = lines.get(0);

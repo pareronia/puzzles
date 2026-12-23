@@ -84,7 +84,7 @@ import java.util.Set;
  */
 public class AoC2022 extends AocBase {
     
-    private static final Richting[] WINDROOS = new Richting[] {
+    private static final Richting[] WINDROOS = {
         Richting.of(0, 1),   // N
         Richting.of(1, 1),   // NO
         Richting.of(1, 0),   // O
@@ -166,7 +166,7 @@ public class AoC2022 extends AocBase {
     public static void main(final String[] args) throws Exception {
         assert AoC2022.createDebug(TEST).solvePart1() == 12;
 
-		final var path = Paths.get("src/main/resources/AoC2022.txt");
+		final var path = Paths.get(AoC2022.class.getResource("AoC2022.txt").toURI());
 		final var lines = Files.readAllLines(path);
 		lap("Part 1", () -> AoC2022.create(lines).solvePart1());
 		lap("Part 2", () -> AoC2022.create(lines).solvePart2());

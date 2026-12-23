@@ -216,7 +216,7 @@ public class AoC2024 extends AocBase {
     public static void main(final String[] args) throws Exception {
         assert AoC2024.createDebug(TEST).solvePart1() == 5686200;
 
-        final var path = Paths.get("src/main/resources/AoC2024.txt");
+		final var path = Paths.get(AoC2024.class.getResource("AoC2024.txt").toURI());
 		final var lines = Files.readAllLines(path);
 		lap("Part 1", () -> AoC2024.create(lines).solvePart1()); // 5255
 		lap("Part 2", () -> AoC2024.create(lines).solvePart2()); // 19
