@@ -14,7 +14,7 @@ Various programming puzzles, contests, tests, ...
 - [the cryptopals crypto challenges](https://www.cryptopals.com/)
   - Set 1
 - [Autumn Code Walk](https://autumncodewalk.github.io/): 0, 1, 2, 3
-- [Tom's Data Onion](https://www.tomdalling.com/toms-data-onion/): Layers 0 - 5
+- [Tom's Data Onion](https://www.tomdalling.com/toms-data-onion/)
 
 ## IN PROGRESS
 
@@ -29,4 +29,3 @@ Various programming puzzles, contests, tests, ...
 - [the cryptopals crypto challenges](https://www.cryptopals.com/)
   - Set 2, 3, 4, 5, 6, 7, 8
 - [Autumn Code Walk](https://autumncodewalk.github.io/): 4
-- [Tom's Data Onion](https://www.tomdalling.com/toms-data-onion/): Layer 6

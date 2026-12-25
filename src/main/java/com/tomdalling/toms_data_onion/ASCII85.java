@@ -1,20 +1,18 @@
 package com.tomdalling.toms_data_onion;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
 final class ASCII85 {
 
     private static final long UNSIGNED_INT_MAX = 0xffffffffL;
-    private static final byte[] FOUR_ZEROES = {0x00, 0x00, 0x00, 0x00};
     private static final int CHUNK_SIZE = 5;
 
     private ASCII85() {}
 
     @SuppressWarnings("PMD.AvoidLiteralsInIfCondition")
-    public static byte[] decode(final String input) throws IOException {
+    public static byte[] decode(final String input) {
         Objects.requireNonNull(input, "Expected string input");
         final String string = trim(input);
         final ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -29,7 +27,7 @@ final class ASCII85 {
                 if (cnt != 0) {
                     throw new IllegalArgumentException();
                 }
-                baos.write(FOUR_ZEROES);
+                IntStream.range(0, 4).forEach(j -> baos.write(0));
                 continue;
             }
             if (ch < '!' || ch > 'u') {
@@ -53,7 +51,7 @@ final class ASCII85 {
     }
 
     private static void writeChunk(
-            final ByteArrayOutputStream baos, final char[] chunk, final int n) throws IOException {
+            final ByteArrayOutputStream baos, final char[] chunk, final int n) {
         final long value =
                 IntStream.iterate(4, j -> j >= 0, j -> j - 1)
                         .mapToLong(j -> (chunk[4 - j] - '!') * (long) Math.pow(85, j))
