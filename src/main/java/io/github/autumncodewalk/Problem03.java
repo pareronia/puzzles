@@ -256,6 +256,7 @@ public final class Problem03 extends ProblemBase {
 
     private static final class Fingerprinter {
 
+        @SuppressWarnings("unchecked")
         public static long calculate(final Token token) {
             return switch (token) {
                 case Token(final var type, final String string) when type == TokenType.STRING ->
@@ -264,19 +265,26 @@ public final class Problem03 extends ProblemBase {
                         Math.abs(integer);
                 case Token(final var type, final Boolean bool) when type == TokenType.BOOLEAN ->
                         bool.booleanValue() ? 1 : 0;
-                case Token(final var type, final var value) when type == TokenType.NIL -> 31;
-                case Token(final var type, final Map<Token, Token> map)
-                        when type == TokenType.MAP ->
-                        map.entrySet().stream()
+                case Token(final var type, final var value) -> {
+                    if (type == TokenType.NIL) {
+                        yield 31;
+                    } else if (type == TokenType.MAP) {
+                        final Map<Token, Token> map = (Map<Token, Token>) value;
+                        yield map.entrySet().stream()
                                         .mapToLong(
                                                 e ->
                                                         calculate(e.getKey())
                                                                 * calculate(e.getValue()))
                                         .sum()
                                 + 3;
-                case Token(final var type, final List<Token> array) when type == TokenType.ARRAY ->
-                        array.stream().mapToLong(Fingerprinter::calculate).sum() + 1;
-                default -> throw new IllegalStateException("Unexpected token type");
+                    } else if (type == TokenType.ARRAY) {
+                        yield ((List<Token>) value)
+                                        .stream().mapToLong(Fingerprinter::calculate).sum()
+                                + 1;
+                    } else {
+                        throw new IllegalStateException("Unexpected token type");
+                    }
+                }
             };
         }
     }
